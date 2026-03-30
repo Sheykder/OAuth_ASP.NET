@@ -1,0 +1,16 @@
+@page
+@model DashboardModel
+
+Dashboard
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    Hello, @User.Identity.Name!
+    Email: @User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value
+    Avatar: @User.FindFirst("avatar_url")?.Value
+    Roles: @string.Join(", ", User.FindAll(System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))
+}
+else
+{
+    Not authenticated.
+}
